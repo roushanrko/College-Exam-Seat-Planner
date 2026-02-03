@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>College Exam Seat Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>College Exam Seat Planner</h1>
+        <p>Allocate exam classrooms with minimal rooms and lower floors first.</p>
+      </header>
+
+      <main class="app-main">
+        <section class="card">
+          <h2>Add Classroom</h2>
+          <form id="add-classroom-form" class="form-grid">
+            <div class="form-field">
+              <label for="roomId">Room ID</label>
+              <input id="roomId" name="roomId" type="text" required placeholder="e.g. A101" />
+            </div>
+
+            <div class="form-field">
+              <label for="capacity">Capacity</label>
+              <input id="capacity" name="capacity" type="number" min="1" required placeholder="e.g. 40" />
+            </div>
+
+            <div class="form-field">
+              <label for="floorNo">Floor No</label>
+              <input id="floorNo" name="floorNo" type="number" min="0" required placeholder="e.g. 0 for ground" />
+            </div>
+
+            <div class="form-field checkbox-field">
+              <label>
+                <input id="nearWashroom" name="nearWashroom" type="checkbox" />
+                Near washroom
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Add Classroom</button>
+              <span id="add-classroom-message" class="message"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>All Classrooms</h2>
+            <button id="clear-classrooms" class="btn subtle" type="button">Clear All</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Room ID</th>
+                  <th>Capacity</th>
+                  <th>Floor</th>
+                  <th>Near Washroom</th>
+                </tr>
+              </thead>
+              <tbody id="classroom-table-body">
+                <!-- Filled dynamically -->
+              </tbody>
+            </table>
+            <p id="no-classrooms-message" class="muted">No classrooms added yet.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Allocate Exam</h2>
+          <form id="allocate-form" class="form-inline">
+            <div class="form-field">
+              <label for="totalStudents">Total Students</label>
+              <input id="totalStudents" name="totalStudents" type="number" min="1" required placeholder="e.g. 120" />
+            </div>
+            <button type="submit" class="btn primary">Allocate</button>
+          </form>
+
+          <div class="output-panel" id="allocation-output">
+            <p class="muted">Enter total students and click Allocate to see results.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <small>Greedy allocation: prefers lower floors and uses minimum rooms based on sorted order.</small>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
